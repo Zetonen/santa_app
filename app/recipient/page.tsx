@@ -8,6 +8,8 @@ import { useAuthStore } from "../store/useAuthStore";
 export default function RecipientPage() {
   const recipient = useAuthStore((state) => state.user?.recipient);
   const setRefreshAuth = useAuthStore((state) => state.setRefreshAuth);
+  // AuthGuard побачить, що токена нема, і сам перекине на /login
+  const clearAuth = useAuthStore((state) => state.clearAuth);
 
   // підписане посилання на голосове живе 12 год — беремо свіже з /auth/refresh
   const refreshVoiceUrl = async () => {
@@ -21,6 +23,14 @@ export default function RecipientPage() {
   return (
     <>
       <BackgroundEffects />
+      <button
+        type="button"
+        onClick={clearAuth}
+        className="fixed top-12 right-4 z-50 px-4 py-2 bg-[#C53A3A] text-white font-bold rounded-full shadow-lg border-2 border-[#ffd700] hover:scale-110 transition-transform cursor-pointer"
+        title="Вийти з акаунта"
+      >
+        🚪 Вийти
+      </button>
       <div className="absolute w-[100%] max-w-[800px] flex justify-center items-center p-5">
         <div className="w-[100%] max-h-[80vh] overflow-scroll shadow-xl shadow-gray-700/50 shadow-inner border-4 border-solid border-yellow-500 bg-[#fffffff2] p-10 rounded-2xl text-center">
           <h1 className="text-[#C53A3A] text-[1.3em] md:text-[2em] drop-shadow-[2px_2px_0_#32CD32] mb-[10px] md:mb-[30px] font-extrabold text-center">
