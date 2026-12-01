@@ -5,7 +5,8 @@ import api, { loginAnswerI, recipientI } from "../api";
 interface UserData {
   id: number;
   name: string;
-  quote: string;
+  quote: string | null;
+  voiceUrl: string | null;
   userImg: string;
   recipient?: recipientI | null;
 }

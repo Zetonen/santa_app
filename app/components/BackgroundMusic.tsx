@@ -3,10 +3,41 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+// Голосова цитата сигналізує через ці події, щоб музика не грала поверх неї.
+export const VOICE_PLAY_EVENT = "santa:voice-play";
+export const VOICE_STOP_EVENT = "santa:voice-stop";
+
 export default function BackgroundMusic({ src }: { src: string }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const pathname = usePathname();
+  // true, лише якщо музику зупинило голосове — тоді після нього її відновлюємо
+  const pausedByVoiceRef = useRef(false);
+
+  useEffect(() => {
+    const onVoicePlay = () => {
+      const audio = audioRef.current;
+      if (!audio || audio.paused) return;
+      audio.pause();
+      pausedByVoiceRef.current = true;
+      setIsPlaying(false);
+    };
+    const onVoiceStop = () => {
+      if (!pausedByVoiceRef.current) return;
+      pausedByVoiceRef.current = false;
+      audioRef.current
+        ?.play()
+        .then(() => setIsPlaying(true))
+        .catch(console.error);
+    };
+
+    window.addEventListener(VOICE_PLAY_EVENT, onVoicePlay);
+    window.addEventListener(VOICE_STOP_EVENT, onVoiceStop);
+    return () => {
+      window.removeEventListener(VOICE_PLAY_EVENT, onVoicePlay);
+      window.removeEventListener(VOICE_STOP_EVENT, onVoiceStop);
+    };
+  }, []);
 
   useEffect(() => {
     const tryPlay = async () => {
@@ -29,6 +60,8 @@ export default function BackgroundMusic({ src }: { src: string }) {
 
   const toggleMusic = () => {
     if (!audioRef.current) return;
+    // ручне керування має пріоритет над автовідновленням після голосового
+    pausedByVoiceRef.current = false;
 
     if (isPlaying) {
       audioRef.current.pause();
