@@ -1,10 +1,22 @@
 "use client";
 import Image from "next/image";
 import BackgroundEffects from "../components/BackgroundEffects";
+import api from "../api";
+import QuoteBlock from "../components/QuoteBlock";
 import { useAuthStore } from "../store/useAuthStore";
 
 export default function RecipientPage() {
   const recipient = useAuthStore((state) => state.user?.recipient);
+  const setRefreshAuth = useAuthStore((state) => state.setRefreshAuth);
+
+  // підписане посилання на голосове живе 12 год — беремо свіже з /auth/refresh
+  const refreshVoiceUrl = async () => {
+    const token = useAuthStore.getState().token;
+    if (!token) return null;
+    const data = await api.refresh(token);
+    setRefreshAuth(data);
+    return data.recipient?.voiceUrl ?? null;
+  };
 
   return (
     <>
@@ -30,9 +42,11 @@ export default function RecipientPage() {
               <h2 className="text-[#C53A3A] text-[1.3em] md:text-[2em] mb-[10px]">
                 {recipient?.name}
               </h2>
-              <blockquote className="p-2.5 bg-[#ffffff80] text-[#333] border-l-5 border-l-yellow-500">
-                «{recipient?.quote}»
-              </blockquote>
+              <QuoteBlock
+                quote={recipient.quote}
+                voiceUrl={recipient.voiceUrl}
+                onVoiceExpired={refreshVoiceUrl}
+              />
             </>
           ) : (
             <p className="text-[1.5em] font-bold">{"Поки не обраний >_<"}</p>
