@@ -8,6 +8,7 @@ interface UserData {
   quote: string | null;
   voiceUrl: string | null;
   userImg: string;
+  userImgBack: string | null;
   recipient?: recipientI | null;
 }
 
