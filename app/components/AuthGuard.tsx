@@ -27,7 +27,6 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
 
       try {
         const data = await api.refresh(token);
-        console.log(data);
         setRefreshAuth(data);
 
         if (pathname === "/login" || pathname === "/") {
