@@ -187,6 +187,95 @@ body {
       100% { left: 115%; top: var(--start-y); }
   }
 
+/* --- ДВОСТОРОННЯ КАРТКА (PersonCard) --- */
+
+.flip-card {
+  perspective: 1200px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flip-card__inner {
+  position: relative;
+  width: 100%;
+  /* фіксована форма: розмір не залежить від пропорцій фото */
+  aspect-ratio: 3 / 4;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-card.is-flipped .flip-card__inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 5px solid #c53a3a;
+  box-shadow: 0 20px 25px -5px rgb(55 65 81 / 0.5),
+    0 8px 10px -6px rgb(55 65 81 / 0.5);
+  background: #fff;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-card__face--back {
+  transform: rotateY(180deg);
+}
+
+.flip-card__badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  color: #c53a3a;
+  background: #ffd700;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+
+/* нахил-запрошення — лише для пристроїв з курсором */
+@media (hover: hover) {
+  .flip-card:hover .flip-card__inner {
+    transform: rotateY(-10deg);
+  }
+  .flip-card.is-flipped:hover .flip-card__inner {
+    transform: rotateY(190deg);
+  }
+}
+
+/* без 3D: плавна зміна прозорості між боками, без нахилу */
+@media (prefers-reduced-motion: reduce) {
+  .flip-card .flip-card__inner,
+  .flip-card:hover .flip-card__inner,
+  .flip-card.is-flipped .flip-card__inner,
+  .flip-card.is-flipped:hover .flip-card__inner {
+    transform: none;
+    transition: none;
+  }
+  .flip-card__face {
+    transition: opacity 0.4s ease;
+  }
+  .flip-card__face--back {
+    transform: none;
+    opacity: 0;
+  }
+  .flip-card.is-flipped .flip-card__face--front {
+    opacity: 0;
+  }
+  .flip-card.is-flipped .flip-card__face--back {
+    opacity: 1;
+  }
+}
+
 /*  */
 
 .chaos-wrapper {

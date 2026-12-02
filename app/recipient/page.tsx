@@ -1,8 +1,8 @@
 "use client";
-import Image from "next/image";
 import BackgroundEffects from "../components/BackgroundEffects";
 import api from "../api";
 import QuoteBlock from "../components/QuoteBlock";
+import PersonCard from "../components/PersonCard";
 import { useAuthStore } from "../store/useAuthStore";
 
 export default function RecipientPage() {
@@ -39,16 +39,11 @@ export default function RecipientPage() {
 
           {recipient ? (
             <>
-              <div className="flex justify-center">
-                <Image
-                  loading="eager"
-                  alt="santa recipient"
-                  src={recipient?.userImg}
-                  width={400}
-                  height={400}
-                  className="w-full h-auto max-w-[180px] lg:max-w-[400px] mb-[10px] md:mb-[30px] shadow-xl shadow-gray-700/50 border-[5px] border-solid border-[#C53A3A] transition duration-500 ease-in-out hover:scale-110 hover:rotate-[360deg]"
-                />
-              </div>
+              <PersonCard
+                name={recipient.name}
+                userImg={recipient.userImg}
+                userImgBack={recipient.userImgBack}
+              />
               <h2 className="text-[#C53A3A] text-[1.3em] md:text-[2em] mb-[10px]">
                 {recipient?.name}
               </h2>

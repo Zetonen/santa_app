@@ -1,6 +1,6 @@
 import axios from "axios";
 
-axios.defaults.baseURL = "https://3473-176-37-162-35.ngrok-free.app";
+axios.defaults.baseURL = "https://a567-46-133-88-205.ngrok-free.app";
 // axios.defaults.baseURL = "https://santa.fivecoins.top";
 
 // ngrok інакше віддає HTML-сторінку з попередженням замість відповіді API
@@ -14,6 +14,8 @@ export interface loginAnswerI {
   // тимчасове (12 год) підписане посилання Supabase Storage на голосову цитату
   voiceUrl: string | null;
   userImg: string;
+  // зворот картки; null = картка одностороння
+  userImgBack: string | null;
   recipient: recipientI | null;
   token: string;
 }
@@ -24,6 +26,7 @@ export interface recipientI {
   quote: string | null;
   voiceUrl: string | null;
   userImg: string;
+  userImgBack: string | null;
 }
 
 const setToken = (token: string) => {
