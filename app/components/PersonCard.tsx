@@ -21,6 +21,8 @@ export default function PersonCard({
   const [flipped, setFlipped] = useState(false);
   // друге фото не завантажилось → поводимось як одностороння картка
   const [backFailed, setBackFailed] = useState(false);
+  // пропорція картки = пропорція лицьового фото (до завантаження — квадрат)
+  const [ratio, setRatio] = useState<string | null>(null);
 
   if (userImgBack === null || backFailed) {
     return (
@@ -45,7 +47,10 @@ export default function PersonCard({
         className={`flip-card w-full max-w-[180px] lg:max-w-[400px]${flipped ? " is-flipped" : ""}`}
         onClick={toggle}
       >
-        <div className="flip-card__inner">
+        <div
+          className="flip-card__inner"
+          style={ratio ? { aspectRatio: ratio } : undefined}
+        >
           <div
             className="flip-card__face flip-card__face--front"
             aria-hidden={flipped}
@@ -57,6 +62,10 @@ export default function PersonCard({
               fill
               sizes={SIZES}
               className="object-cover"
+              onLoad={(e) => {
+                const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                if (w && h) setRatio(`${w} / ${h}`);
+              }}
             />
             <FlipBadge />
           </div>

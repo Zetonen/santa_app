@@ -198,8 +198,9 @@ body {
 .flip-card__inner {
   position: relative;
   width: 100%;
-  /* фіксована форма: розмір не залежить від пропорцій фото */
-  aspect-ratio: 3 / 4;
+  /* запасна форма до завантаження; далі inline-стилем береться пропорція
+     лицьового фото, тож обидва боки завжди однакові */
+  aspect-ratio: 1 / 1;
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
 }

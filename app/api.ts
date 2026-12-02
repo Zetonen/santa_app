@@ -1,6 +1,6 @@
 import axios from "axios";
 
-axios.defaults.baseURL = "https://a567-46-133-88-205.ngrok-free.app";
+axios.defaults.baseURL = "https://98e5-46-133-88-205.ngrok-free.app";
 // axios.defaults.baseURL = "https://santa.fivecoins.top";
 
 // ngrok інакше віддає HTML-сторінку з попередженням замість відповіді API
